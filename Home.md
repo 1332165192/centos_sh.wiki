@@ -1,4 +1,7 @@
 ```
+/**
+*使用ThreadLocal控制执行次数
+*/
 class TuitionApplicationTests {
 
     static CountDownLatch countDownLatch = new CountDownLatch(1);
