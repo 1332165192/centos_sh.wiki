@@ -29,7 +29,10 @@ class TuitionApplicationTests {
             Integer integer = threadLocal.get();
             threadLocal.set(integer == null ? 1 : ++integer);
             System.out.println("--ThreadName:" + Thread.currentThread().getName() + "--threadLocal i:" + threadLocal.get());
-            throw new RuntimeException("重试");
+            if (true) {
+                throw new RuntimeException("重试");
+            }
+            threadLocal.remove();
         } catch (RuntimeException r) {
             if (threadLocal.get() > 3) {
                 System.out.println("重试3次了。。。count:" + threadLocal.get());
@@ -38,7 +41,7 @@ class TuitionApplicationTests {
             }
             return testMethod();
         }
+        return null;
     }
 }
-
 ```
